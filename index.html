@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huntech - Panel Técnico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-green-dark: #2d5a3d;
+            --color-green-medium: #4a7c59;
+            --color-green-light: #6fa570;
+            --color-beige: #e8dcc8;
+            --color-beige-dark: #d4c5a9;
+            --color-white: #ffffff;
+            --color-gray: #6b6b6b;
+            --color-gray-light: #f5f5f5;
+            --color-urgent: #e74c3c;
+            --color-progress: #f39c12;
+            --color-success: #27ae60;
+            --color-low: #3498db;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-beige);
+            color: var(--color-gray);
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--color-green-dark) 0%, var(--color-green-medium) 100%);
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--color-beige);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo-icon::before,
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            background: var(--color-green-dark);
+            transform: rotate(45deg);
+        }
+
+        .logo-icon::before {
+            width: 20px;
+            height: 4px;
+            left: 12px;
+        }
+
+        .logo-icon::after {
+            width: 4px;
+            height: 20px;
+            left: 20px;
+        }
+
+        .header-title {
+            color: var(--color-beige);
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            color: var(--color-beige);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--color-beige);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--color-green-dark);
+            font-size: 1.2rem;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 200px;
+            background-color: var(--color-beige-dark);
+            padding: 1.5rem 0;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-item {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--color-gray);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-item:hover {
+            background-color: var(--color-beige);
+            color: var(--color-green-dark);
+        }
+
+        .sidebar-item.active {
+            background-color: var(--color-beige);
+            color: var(--color-green-dark);
+            border-left-color: var(--color-green-dark);
+            font-weight: bold;
+        }
+
+        /* CONTENT */
+        .content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .header-content h1 {
+            color: var(--color-green-dark);
+            font-size: 2rem;
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--color-white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--color-green-dark);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--color-gray);
+            font-weight: 500;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            color: var(--color-green-dark);
+            font-weight: bold;
+        }
+
+        /* FILTERS */
+        .filter-section {
+            background: var(--color-white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: var(--color-green-dark);
+            font-size: 0.9rem;
+        }
+
+        .filter-group select {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--color-green-light);
+            border-radius: 5px;
+            background: var(--color-white);
+            color: var(--color-gray);
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--color-green-dark);
+        }
+
+        .btn-export {
+            margin-left: auto;
+            padding: 0.6rem 1.5rem;
+            background: var(--color-green-dark);
+            color: var(--color-beige);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .btn-export:hover {
+            background: var(--color-green-medium);
+        }
+
+        /* TICKETS LIST */
+        .tickets-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .ticket-card {
+            background: var(--color-white);
+            border-left: 5px solid var(--color-progress);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .ticket-card.urgent {
+            border-left-color: var(--color-urgent);
+        }
+
+        .ticket-card.resolved {
+            border-left-color: var(--color-success);
+            background-color: #f0fdf4;
+        }
+
+        .ticket-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .ticket-id {
+            font-size: 0.85rem;
+            color: var(--color-green-dark);
+            font-weight: bold;
+            background: var(--color-beige);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+        }
+
+        .ticket-title {
+            font-size: 1.2rem;
+            color: var(--color-green-dark);
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .ticket-description {
+            color: var(--color-gray);
+            font-size: 0.95rem;
+            margin: 0.8rem 0;
+            line-height: 1.5;
+        }
+
+        .ticket-meta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-urgent {
+            background: #fdeaea;
+            color: var(--color-urgent);
+        }
+
+        .badge-progress {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: var(--color-success);
+        }
+
+        .badge-low {
+            background: #dbeafe;
+            color: var(--color-low);
+        }
+
+        /* BUTTONS & MODAL */
+        .ticket-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--color-green-dark);
+            color: var(--color-beige);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-green-medium);
+        }
+
+        .btn-secondary {
+            background: var(--color-beige-dark);
+            color: var(--color-green-dark);
+            border: 2px solid var(--color-green-dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-green-light);
+            color: var(--color-beige);
+        }
+
+        .btn-success {
+            background: var(--color-success);
+            color: var(--color-white);
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: var(--color-white);
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            font-size: 1.5rem;
+            color: var(--color-green-dark);
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        .modal-body {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--color-green-dark);
+            font-weight: 600;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--color-beige-dark);
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-green-dark);
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .btn-close {
+            background: var(--color-beige-dark);
+            color: var(--color-green-dark);
+        }
+
+        .btn-close:hover {
+            background: var(--color-gray-light);
+        }
+
+        /* NEW: Modal for individual ticket report */
+        .report-modal-content {
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .report-ticket-header {
+            background: linear-gradient(135deg, var(--color-green-dark) 0%, var(--color-green-medium) 100%);
+            color: var(--color-beige);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .report-ticket-header .ticket-big-id {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .report-ticket-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .report-detail-item {
+            background: var(--color-beige);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .report-detail-label {
+            font-size: 0.85rem;
+            color: var(--color-gray);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .report-detail-value {
+            color: var(--color-green-dark);
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .btn-report {
+            background: var(--color-beige-dark);
+            color: var(--color-green-dark);
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .btn-report:hover {
+            background: var(--color-green-light);
+            color: var(--color-beige);
+        }
+
+        /* REPORT SECTION */
+        .report-section {
+            background: var(--color-white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: none;
+        }
+
+        .report-section.active {
+            display: block;
+        }
+
+        .report-title {
+            color: var(--color-green-dark);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        .report-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .report-stat {
+            background: var(--color-beige);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .report-stat-value {
+            font-size: 2rem;
+            color: var(--color-green-dark);
+            font-weight: bold;
+        }
+
+        .report-stat-label {
+            font-size: 0.85rem;
+            color: var(--color-gray);
+            margin-top: 0.5rem;
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        .report-table th {
+            background: var(--color-green-dark);
+            color: var(--color-beige);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .report-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--color-beige);
+        }
+
+        .report-table tr:hover {
+            background: var(--color-gray-light);
+        }
+
+        .btn-print {
+            background: var(--color-green-medium);
+            color: var(--color-beige);
+            margin-top: 1.5rem;
+        }
+
+        .btn-print:hover {
+            background: var(--color-green-dark);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 150px;
+            }
+
+            .content {
+                padding: 1rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                flex-direction: column;
+            }
+
+            .filter-group select {
+                width: 100%;
+            }
+
+            .btn-export {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .ticket-header {
+                flex-direction: column;
+            }
+
+            .ticket-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+
+            /* CHANGE: Added responsive styles for report grid */
+            .report-ticket-details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar-item {
+                white-space: nowrap;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        /* PRINT */
+        @media print {
+            header, .sidebar, .filter-section {
+                display: none;
+            }
+
+            .content {
+                padding: 0;
+            }
+
+            .modal {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-logo">
+            <div class="logo-icon"></div>
+            <div class="header-title">HUNTECH</div>
+        </div>
+        <div class="header-right">
+            <span>Panel de Técnico</span>
+            <div class="user-info">
+                <div>
+                    <div style="font-size: 0.9rem; font-weight: bold;">Jesus Cortez</div>
+                    <div style="font-size: 0.8rem; opacity: 0.8;">Técnico Senior</div>
+                </div>
+                <div class="user-avatar">JC</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-item active" onclick="showSection('dashboard')">
+                📊 Dashboard
+            </div>
+            <div class="sidebar-item" onclick="showSection('tickets')">
+                🎫 Mis Tickets
+            </div>
+            <div class="sidebar-item" onclick="showSection('reports')">
+                📈 Reportes
+            </div>
+            <div class="sidebar-item" onclick="showSection('profile')">
+                👤 Perfil
+            </div>
+        </aside>
+
+        <!-- CONTENT -->
+        <main class="content">
+            <!-- DASHBOARD SECTION -->
+            <div id="dashboard" class="view-section">
+                <div class="header-content">
+                    <h1>Bienvenido, Jesus Cortez</h1>
+                </div>
+
+                <!-- STATS -->
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-label">Tickets Asignados</div>
+                        <div class="stat-value" id="total-tickets">5</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">En Progreso</div>
+                        <div class="stat-value" id="in-progress">3</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Resueltos</div>
+                        <div class="stat-value" id="resolved">2</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Pendientes</div>
+                        <div class="stat-value" id="pending">0</div>
+                    </div>
+                </div>
+
+                <!-- TICKETS SECTION -->
+                <h2 style="color: var(--color-green-dark); margin-bottom: 1.5rem; font-size: 1.5rem;">Mis Tickets Asignados</h2>
+                <div class="filter-section">
+                    <div class="filter-group">
+                        <label>Filtrar por estado:</label>
+                        <select onchange="filterTickets(this.value)">
+                            <option value="">Todos</option>
+                            <option value="progress">En Progreso</option>
+                            <option value="resolved">Resuelto</option>
+                        </select>
+                    </div>
+                    <button class="btn-export" onclick="generateReport()">📋 Generar Reporte</button>
+                </div>
+
+                <div class="tickets-list" id="tickets-container">
+                    <!-- Tickets serán cargados aquí -->
+                </div>
+            </div>
+
+            <!-- REPORTS SECTION -->
+            <div id="reports" class="view-section report-section">
+                <h2 class="report-title">Reporte de Desempeño</h2>
+                
+                <div class="report-stats">
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="report-total">5</div>
+                        <div class="report-stat-label">Total Tickets</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="report-resolved">2</div>
+                        <div class="report-stat-label">Resueltos</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="report-progress">3</div>
+                        <div class="report-stat-label">En Progreso</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="report-efficiency">40%</div>
+                        <div class="report-stat-label">Eficiencia</div>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--color-green-dark); margin-bottom: 1rem; margin-top: 2rem;">Detalle de Tickets</h3>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Título</th>
+                            <th>Prioridad</th>
+                            <th>Estado</th>
+                            <th>Fecha Asignación</th>
+                        </tr>
+                    </thead>
+                    <tbody id="report-table-body">
+                    </tbody>
+                </table>
+
+                <button class="btn btn-print" onclick="window.print()">🖨️ Imprimir Reporte</button>
+            </div>
+
+            <!-- PROFILE SECTION -->
+            <div id="profile" class="view-section">
+                <div style="background: var(--color-white); padding: 2rem; border-radius: 10px;">
+                    <h2 style="color: var(--color-green-dark); margin-bottom: 1.5rem;">Mi Perfil</h2>
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="color: var(--color-green-dark);">Nombre:</strong> Jesus Cortez
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="color: var(--color-green-dark);">Posición:</strong> Técnico Senior
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="color: var(--color-green-dark);">Email:</strong> jesus.cortez@huntech.com
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="color: var(--color-green-dark);">Especialidad:</strong> Desarrollo Web y Soporte Técnico
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="color: var(--color-green-dark);">Tickets Resueltos (Total):</strong> 127
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="color: var(--color-green-dark);">Puntuación de Clientes:</strong> ⭐⭐⭐⭐⭐ (4.8/5)
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL PARA RESOLVER TICKET -->
+    <div id="resolveModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Resolver Ticket</div>
+            <div class="modal-body">
+                <div id="modal-ticket-info"></div>
+                <div class="form-group">
+                    <label>Notas de Resolución:</label>
+                    <textarea id="resolution-notes" placeholder="Describe la solución aplicada..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-close" onclick="closeModal()">Cancelar</button>
+                <button class="btn btn-success" onclick="submitResolution()">Marcar Resuelto</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA VER DETALLES -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" id="details-title"></div>
+            <div class="modal-body" id="details-body"></div>
+            <div class="modal-footer">
+                <button class="btn btn-close" onclick="closeModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Modal para reporte de ticket individual -->
+    <div id="reportTicketModal" class="modal">
+        <div class="modal-content report-modal-content">
+            <div class="report-ticket-header">
+                <div class="ticket-big-id" id="report-modal-ticket-id">TKT-001</div>
+                <div>
+                    <div style="font-size: 1.1rem; font-weight: bold;" id="report-modal-ticket-title">Título del Ticket</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Reporte Individual</div>
+                </div>
+            </div>
+
+            <div class="report-ticket-details-grid">
+                <div class="report-detail-item">
+                    <div class="report-detail-label">Prioridad</div>
+                    <div class="report-detail-value" id="report-modal-priority">Media</div>
+                </div>
+                <div class="report-detail-item">
+                    <div class="report-detail-label">Estado</div>
+                    <div class="report-detail-value" id="report-modal-status">En Progreso</div>
+                </div>
+                <div class="report-detail-item">
+                    <div class="report-detail-label">Fecha de Creación</div>
+                    <div class="report-detail-value" id="report-modal-created">2024-11-15</div>
+                </div>
+                <div class="report-detail-item">
+                    <div class="report-detail-label">Fecha de Vencimiento</div>
+                    <div class="report-detail-value" id="report-modal-due">2024-11-20</div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <strong style="color: var(--color-green-dark); display: block; margin-bottom: 0.5rem;">Descripción:</strong>
+                <p id="report-modal-description" style="color: var(--color-gray); line-height: 1.6;">Descripción del ticket aquí</p>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <strong style="color: var(--color-green-dark); display: block; margin-bottom: 0.5rem;">Notas de Resolución:</strong>
+                <p id="report-modal-resolution" style="color: var(--color-gray); line-height: 1.6; background: var(--color-beige); padding: 1rem; border-radius: 5px;">Sin notas de resolución aún</p>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-close" onclick="closeModal()">Cerrar</button>
+                <button class="btn btn-report" onclick="printTicketReport()">🖨️ Imprimir</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATOS DE TICKETS
+        const ticketsData = [
+            {
+                id: 'TKT-001',
+                title: 'Error en validación de formularios',
+                description: 'Los campos numéricos no aceptan negativos correctamente en el módulo de entrada.',
+                priority: 'urgent',
+                status: 'progress',
+                assignedTo: 'Jesus Cortez',
+                createdDate: '2024-11-15',
+                dueDate: '2024-11-20'
+            },
+            {
+                id: 'TKT-002',
+                title: 'Mejorar accesibilidad WCAG',
+                description: 'Implementar etiquetas ARIA y mejorar contraste en elementos interactivos.',
+                priority: 'low',
+                status: 'progress',
+                assignedTo: 'Jesus Cortez',
+                createdDate: '2024-11-14',
+                dueDate: '2024-11-22'
+            },
+            {
+                id: 'TKT-003',
+                title: 'Optimizar tiempo de carga',
+                description: 'Reducir tiempo de renderizado de componentes a menos de 200ms.',
+                priority: 'medium',
+                status: 'progress',
+                assignedTo: 'Jesus Cortez',
+                createdDate: '2024-11-13',
+                dueDate: '2024-11-19'
+            },
+            {
+                id: 'TKT-004',
+                title: 'Implementar autenticación OAuth',
+                description: 'Agregar login con Google y GitHub a la plataforma.',
+                priority: 'medium',
+                status: 'resolved',
+                assignedTo: 'Jesus Cortez',
+                createdDate: '2024-11-10',
+                dueDate: '2024-11-17',
+                resolutionDate: '2024-11-17',
+                resolutionNotes: 'Se configuraron las APIs de Google y GitHub y se integró el flujo de autenticación.'
+            },
+            {
+                id: 'TKT-005',
+                title: 'Migrar base de datos a PostgreSQL',
+                description: 'Migrar datos desde MySQL a PostgreSQL manteniendo integridad referencial.',
+                priority: 'urgent',
+                status: 'resolved',
+                assignedTo: 'Jesus Cortez',
+                createdDate: '2024-11-08',
+                dueDate: '2024-11-16',
+                resolutionDate: '2024-11-16',
+                resolutionNotes: 'Se realizó la exportación e importación de datos, se verificó la consistencia y se actualizó la configuración de la aplicación.'
+            }
+        ];
+
+        let currentTickets = [...ticketsData];
+        let currentModal = null;
+
+        // INICIALIZAR
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTickets();
+            updateStats();
+            updateReportData();
+        });
+
+        // RENDERIZAR TICKETS
+        function renderTickets() {
+            const container = document.getElementById('tickets-container');
+            container.innerHTML = '';
+
+            if (currentTickets.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--color-gray); padding: 2rem;">No hay tickets que coincidan con los filtros.</p>';
+                return;
+            }
+
+            currentTickets.forEach(ticket => {
+                const card = document.createElement('div');
+                card.className = `ticket-card ${ticket.status === 'resolved' ? 'resolved' : ''} ${ticket.priority === 'urgent' ? 'urgent' : ''}`;
+                
+                const priorityBadge = {
+                    'urgent': { class: 'badge-urgent', text: 'Urgente' },
+                    'medium': { class: 'badge-progress', text: 'Media' },
+                    'low': { class: 'badge-low', text: 'Baja' }
+                };
+
+                const statusBadge = {
+                    'progress': { class: 'badge-progress', text: 'En Progreso' },
+                    'resolved': { class: 'badge-success', text: 'Resuelto' }
+                };
+
+                card.innerHTML = `
+                    <div class="ticket-header">
+                        <div class="ticket-id">${ticket.id}</div>
+                        <div class="badge ${priorityBadge[ticket.priority].class}">${priorityBadge[ticket.priority].text}</div>
+                    </div>
+                    <div class="ticket-title">${ticket.title}</div>
+                    <div class="ticket-description">${ticket.description}</div>
+                    <div class="ticket-meta">
+                        <div class="meta-item">📅 Creado: ${ticket.createdDate}</div>
+                        <div class="meta-item">⏰ Vence: ${ticket.dueDate}</div>
+                        <div style="margin-left: auto;">
+                            <span class="badge ${statusBadge[ticket.status].class}">${statusBadge[ticket.status].text}</span>
+                        </div>
+                    </div>
+                    <div class="ticket-actions">
+                        <button class="btn btn-secondary" onclick="viewDetails('${ticket.id}')">👁️ Ver Detalles</button>
+                        ${ticket.status === 'progress' ? `<button class="btn btn-success" onclick="openResolveModal('${ticket.id}')">✓ Marcar Resuelto</button>` : '<button class="btn btn-success" disabled>✓ Resuelto</button>'}
+                        <button class="btn btn-primary" onclick="openReportModal('${ticket.id}')">📄 Ver Reporte</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // FILTRAR TICKETS
+        function filterTickets(status) {
+            if (status === '') {
+                currentTickets = [...ticketsData];
+            } else {
+                currentTickets = ticketsData.filter(t => t.status === status);
+            }
+            renderTickets();
+        }
+
+        // VER DETALLES
+        function viewDetails(ticketId) {
+            const ticket = ticketsData.find(t => t.id === ticketId);
+            if (!ticket) return;
+
+            const modal = document.getElementById('detailsModal');
+            document.getElementById('details-title').textContent = ticket.id + ' - ' + ticket.title;
+            
+            const body = document.getElementById('details-body');
+            body.innerHTML = `
+                <div style="margin-bottom: 1rem;">
+                    <strong style="color: var(--color-green-dark);">Descripción:</strong>
+                    <p>${ticket.description}</p>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <strong style="color: var(--color-green-dark);">Prioridad:</strong>
+                    <p>${ticket.priority === 'urgent' ? 'Urgente' : ticket.priority === 'medium' ? 'Media' : 'Baja'}</p>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <strong style="color: var(--color-green-dark);">Estado:</strong>
+                    <p>${ticket.status === 'progress' ? 'En Progreso' : 'Resuelto'}</p>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <strong style="color: var(--color-green-dark);">Asignado a:</strong>
+                    <p>${ticket.assignedTo}</p>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <strong style="color: var(--color-green-dark);">Fecha de Creación:</strong>
+                    <p>${ticket.createdDate}</p>
+                </div>
+                <div>
+                    <strong style="color: var(--color-green-dark);">Fecha de Vencimiento:</strong>
+                    <p>${ticket.dueDate}</p>
+                </div>
+            `;
+            modal.classList.add('active');
+            currentModal = 'details';
+        }
+
+        function openReportModal(ticketId) {
+            const ticket = ticketsData.find(t => t.id === ticketId);
+            if (!ticket) return;
+
+            const priorityLabel = ticket.priority === 'urgent' ? 'Urgente' : ticket.priority === 'medium' ? 'Media' : 'Baja';
+            const statusLabel = ticket.status === 'progress' ? 'En Progreso' : 'Resuelto';
+
+            document.getElementById('report-modal-ticket-id').textContent = ticket.id;
+            document.getElementById('report-modal-ticket-title').textContent = ticket.title;
+            document.getElementById('report-modal-priority').textContent = priorityLabel;
+            document.getElementById('report-modal-status').textContent = statusLabel;
+            document.getElementById('report-modal-created').textContent = ticket.createdDate;
+            document.getElementById('report-modal-due').textContent = ticket.dueDate;
+            document.getElementById('report-modal-description').textContent = ticket.description;
+            
+            // Mostrar notas de resolución si existen
+            const resolutionText = ticket.resolutionNotes ? 
+                `<strong style="color: var(--color-green-dark);">Fecha Resuelto:</strong> ${ticket.resolutionDate}<br><br>${ticket.resolutionNotes}` : 
+                'Sin notas de resolución aún';
+            document.getElementById('report-modal-resolution').innerHTML = resolutionText;
+
+            document.getElementById('reportTicketModal').classList.add('active');
+            currentModal = 'report';
+        }
+
+        function printTicketReport() {
+            window.print();
+        }
+
+        // ABRIR MODAL DE RESOLVER
+        function openResolveModal(ticketId) {
+            const ticket = ticketsData.find(t => t.id === ticketId);
+            if (!ticket) return;
+
+            const modal = document.getElementById('resolveModal');
+            document.getElementById('modal-ticket-info').innerHTML = `
+                <div style="margin-bottom: 1rem; padding: 1rem; background: var(--color-beige); border-radius: 5px;">
+                    <strong style="color: var(--color-green-dark);">${ticket.id}</strong><br>
+                    <span style="font-size: 0.9rem;">${ticket.title}</span>
+                </div>
+            `;
+            
+            document.getElementById('resolution-notes').value = '';
+            modal.classList.add('active');
+            currentModal = { type: 'resolve', ticketId };
+        }
+
+        // ENVIAR RESOLUCIÓN
+        function submitResolution() {
+            if (typeof currentModal !== 'object' || !currentModal.ticketId) return;
+
+            const notes = document.getElementById('resolution-notes').value;
+            if (!notes.trim()) {
+                alert('Por favor, añade notas de resolución');
+                return;
+            }
+
+            const ticket = ticketsData.find(t => t.id === currentModal.ticketId);
+            if (ticket) {
+                ticket.status = 'resolved';
+                ticket.resolutionDate = new Date().toISOString().split('T')[0];
+                ticket.resolutionNotes = notes;
+                renderTickets();
+                updateStats();
+                updateReportData();
+                closeModal();
+                alert('✓ Ticket marcado como resuelto exitosamente!');
+            }
+        }
+
+        // ACTUALIZAR ESTADÍSTICAS
+        function updateStats() {
+            const total = ticketsData.length;
+            const inProgress = ticketsData.filter(t => t.status === 'progress').length;
+            const resolved = ticketsData.filter(t => t.status === 'resolved').length;
+
+            document.getElementById('total-tickets').textContent = total;
+            document.getElementById('in-progress').textContent = inProgress;
+            document.getElementById('resolved').textContent = resolved;
+            document.getElementById('pending').textContent = 0;
+        }
+
+        // ACTUALIZAR DATOS DE REPORTE
+        function updateReportData() {
+            const total = ticketsData.length;
+            const resolved = ticketsData.filter(t => t.status === 'resolved').length;
+            const inProgress = ticketsData.filter(t => t.status === 'progress').length;
+            // Handle division by zero for efficiency calculation
+            const efficiency = total === 0 ? 0 : Math.round((resolved / total) * 100);
+
+            document.getElementById('report-total').textContent = total;
+            document.getElementById('report-resolved').textContent = resolved;
+            document.getElementById('report-progress').textContent = inProgress;
+            document.getElementById('report-efficiency').textContent = efficiency + '%';
+
+            // Llenar tabla del reporte
+            const tbody = document.getElementById('report-table-body');
+            tbody.innerHTML = '';
+            ticketsData.forEach(ticket => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${ticket.id}</td>
+                    <td>${ticket.title}</td>
+                    <td>${ticket.priority === 'urgent' ? 'Urgente' : ticket.priority === 'medium' ? 'Media' : 'Baja'}</td>
+                    <td>${ticket.status === 'progress' ? 'En Progreso' : 'Resuelto'}</td>
+                    <td>${ticket.createdDate}</td>
+                `;
+            });
+        }
+
+        // GENERAR REPORTE
+        function generateReport() {
+            showSection('reports');
+            alert('📋 Reporte de desempeño actualizado. Puedes imprimirlo usando el botón de imprimir.');
+        }
+
+        // MOSTRAR SECCIONES
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.view-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.querySelectorAll('.report-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Actualizar sidebar
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            // Ensure event and event.target exist before accessing them
+            if (event && event.target) {
+                event.target.closest('.sidebar-item').classList.add('active');
+            }
+
+            // Mostrar la sección seleccionada
+            if (sectionId === 'reports') {
+                const section = document.getElementById(sectionId);
+                section.style.display = 'block';
+                section.classList.add('active');
+            } else {
+                const section = document.getElementById(sectionId);
+                section.style.display = 'block';
+            }
+        }
+
+        // CERRAR MODAL
+        function closeModal() {
+            document.getElementById('resolveModal').classList.remove('active');
+            document.getElementById('detailsModal').classList.remove('active');
+            document.getElementById('reportTicketModal').classList.remove('active');
+            currentModal = null;
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            const modals = [document.getElementById('resolveModal'), document.getElementById('detailsModal'), document.getElementById('reportTicketModal')];
+            modals.forEach(modal => {
+                if (modal && event.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
